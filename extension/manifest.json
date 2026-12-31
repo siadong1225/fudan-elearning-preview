@@ -1,0 +1,49 @@
+{
+  "manifest_version": 3,
+  "name": "复旦 elearning 课件预览助手",
+  "version": "1.1.0",
+  "description": "在复旦大学 elearning（Canvas）文件预览浮层内直接预览 PDF / Word / PPT 课件，确认后再下载，并标记已看状态。",
+  "minimum_chrome_version": "114",
+  "permissions": ["storage"],
+  "host_permissions": [
+    "https://elearning.fudan.edu.cn/*",
+    "https://*/*"
+  ],
+  "background": {
+    "service_worker": "src/background/service-worker.js",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://elearning.fudan.edu.cn/courses/*/files*",
+        "https://elearning.fudan.edu.cn/files/*"
+      ],
+      "run_at": "document_idle",
+      "js": [
+        "vendor/jszip.min.js",
+        "vendor/mammoth.browser.min.js",
+        "vendor/pdf.min.js",
+        "src/content/adapter.js",
+        "src/content/renderers.js",
+        "src/content/ui.js",
+        "src/content/main.js"
+      ]
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["vendor/pdf.worker.min.js"],
+      "matches": ["https://elearning.fudan.edu.cn/*"]
+    }
+  ],
+  "action": {
+    "default_popup": "src/popup/index.html",
+    "default_title": "复旦 elearning 课件预览助手"
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}

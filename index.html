@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>复旦 elearning 课件预览助手 · 下载与安装</title>
+<meta name="description" content="点开课件直接预览，确认后再下载。适用于复旦大学 elearning（Canvas）的 Chrome / Edge 浏览器扩展。" />
+<style>
+  :root{
+    --bg:#f6f8fc; --card:#fff; --ink:#16233b; --muted:#5c6b85;
+    --brand:#1d4ed8; --brand-dark:#1638a8; --line:#e3e9f4; --soft:#eff4ff;
+    --ok:#047857; --shadow:0 4px 24px rgba(23,45,90,.08);
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font:16px/1.7 system-ui,-apple-system,"Segoe UI","Microsoft YaHei",sans-serif;}
+  a{color:var(--brand);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .wrap{max-width:960px;margin:0 auto;padding:0 24px}
+  header{background:linear-gradient(135deg,#1638a8,#2563eb 55%,#3b82f6);color:#fff;
+    padding:64px 0 72px;}
+  .tag{display:inline-block;font-size:12px;letter-spacing:.08em;padding:5px 12px;
+    border:1px solid rgba(255,255,255,.45);border-radius:20px;margin-bottom:20px;}
+  h1{margin:0 0 14px;font-size:38px;line-height:1.3;letter-spacing:-.01em}
+  .sub{margin:0 0 30px;font-size:18px;color:#dbe7ff;max-width:640px}
+  .btns{display:flex;gap:12px;flex-wrap:wrap}
+  .btn{display:inline-flex;align-items:center;gap:9px;padding:13px 24px;border-radius:10px;
+    font-weight:650;font-size:15px;transition:transform .15s,box-shadow .15s;}
+  .btn:hover{transform:translateY(-2px);text-decoration:none}
+  .btn-main{background:#fff;color:#1638a8;box-shadow:0 6px 18px rgba(0,0,0,.16)}
+  .btn-ghost{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.5)}
+  .size{font-size:12px;color:#c9dcff;margin-top:14px}
+  main{padding:44px 0 80px}
+  section{margin-bottom:44px}
+  h2{font-size:24px;margin:0 0 8px;letter-spacing:-.01em}
+  .lead{color:var(--muted);margin:0 0 22px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;
+    padding:24px 26px;box-shadow:var(--shadow)}
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .feat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px;
+    box-shadow:var(--shadow)}
+  .feat h3{margin:0 0 8px;font-size:16px}
+  .feat p{margin:0;color:var(--muted);font-size:14px}
+  .dot{width:34px;height:34px;border-radius:9px;background:var(--soft);color:var(--brand);
+    display:flex;align-items:center;justify-content:center;font-weight:700;margin-bottom:14px}
+  ol.steps{counter-reset:s;list-style:none;padding:0;margin:0}
+  ol.steps li{counter-increment:s;position:relative;padding:0 0 22px 54px;margin:0}
+  ol.steps li:last-child{padding-bottom:0}
+  ol.steps li::before{content:counter(s);position:absolute;left:0;top:1px;width:34px;height:34px;
+    border-radius:50%;background:var(--brand);color:#fff;font-weight:700;font-size:15px;
+    display:flex;align-items:center;justify-content:center}
+  ol.steps li::after{content:"";position:absolute;left:16px;top:40px;bottom:6px;width:2px;background:var(--line)}
+  ol.steps li:last-child::after{display:none}
+  ol.steps strong{display:block;margin-bottom:3px}
+  ol.steps span{color:var(--muted);font-size:14px}
+  code{background:#eef2f9;border:1px solid #dfe6f2;border-radius:5px;padding:2px 6px;
+    font:13px/1.5 ui-monospace,Consolas,monospace;color:#1e3a8a}
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  th,td{text-align:left;padding:11px 12px;border-bottom:1px solid var(--line)}
+  th{color:var(--muted);font-weight:600;background:#fafbfe}
+  tr:last-child td{border-bottom:0}
+  .note{background:#fff8e6;border:1px solid #f6dfa0;border-radius:12px;padding:18px 22px;
+    color:#7a5a12;font-size:14px}
+  .note b{color:#5c420a}
+  ul.tight{margin:10px 0 0;padding-left:20px;color:var(--muted);font-size:14px}
+  ul.tight li{margin:5px 0}
+  footer{border-top:1px solid var(--line);padding:28px 0 50px;color:var(--muted);font-size:13px}
+  @media(max-width:720px){
+    h1{font-size:29px}.grid{grid-template-columns:1fr}
+    header{padding:44px 0 52px}.wrap{padding:0 18px}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="tag">Chrome / Edge · Manifest V3 · v1.1.0</div>
+    <h1>复旦 elearning 课件预览助手</h1>
+    <p class="sub">点开课件就能看到内容，确认是自己要的再下载。不用再「先下载 → 打开 → 发现不对 → 删掉」反复折腾。</p>
+    <div class="btns">
+      <a class="btn btn-main" href="dist/fudan-elearning-preview-v1.1.0.zip" download>
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v3h16v-3"/></svg>
+        下载插件安装包
+      </a>
+      <a class="btn btn-ghost" id="repoLink" href="https://github.com">查看源码</a>
+    </div>
+    <div class="size">ZIP · 约 560 KB · 解压后在浏览器「加载解压缩的扩展」即可使用，无需构建</div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section>
+    <h2>它解决什么问题</h2>
+    <p class="lead">复旦大学 elearning 基于 Canvas LMS，点开不少课件时只显示「没有预览可用于此文件」，必须先下载到本地打开，才能判断是不是自己要的内容。期末复习要翻几十个课件时，这个循环特别耗时。</p>
+    <div class="grid">
+      <div class="feat"><div class="dot">1</div><h3>点开即预览</h3><p>接管 Canvas 的文件预览浮层，在页面内直接渲染 PDF / Word / PPT 正文。</p></div>
+      <div class="feat"><div class="dot">2</div><h3>确认后再下载</h3><p>看清内容再点「下载课件」，不产生无用文件，也不必反复删除。</p></div>
+      <div class="feat"><div class="dot">3</div><h3>自动标记已看</h3><p>文件列表给看过的课件打上「已预览 / 已下载」角标，避免重复翻。</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>三步安装</h2>
+    <p class="lead">不需要命令行、不需要 npm、不需要账号，全程约 1 分钟。</p>
+    <div class="card">
+      <ol class="steps">
+        <li><strong>下载并解压</strong><span>点上方「下载插件安装包」，解压得到 <code>fudan-elearning-preview</code> 文件夹（里面能看到 <code>manifest.json</code>）。</span></li>
+        <li><strong>打开扩展管理页并开启开发者模式</strong><span>Edge 打开 <code>edge://extensions</code>，开关在页面<strong>左下角</strong>「开发人员模式」；Chrome 打开 <code>chrome://extensions</code>，开关在<strong>右上角</strong>「开发者模式」。</span></li>
+        <li><strong>加载解压后的文件夹</strong><span>点「加载解压缩的扩展」（Chrome 为「加载已解压的扩展程序」），选择刚解压出的 <code>fudan-elearning-preview</code> 文件夹。工具栏出现蓝色图标即成功。</span></li>
+      </ol>
+    </div>
+    <div class="note" style="margin-top:16px">
+      <b>注意：</b>要求 Chrome / Edge 114 以上。加载后若已打开 elearning 页面，按 <code>F5</code> 刷新一次；首次使用需先登录 <code>elearning.fudan.edu.cn</code>。
+    </div>
+  </section>
+
+  <section>
+    <h2>怎么用</h2>
+    <p class="lead">登录后进入任一课程的「文件」页，点开一个课件即可。</p>
+    <div class="card">
+      <ul class="tight" style="margin-top:0">
+        <li>点开课件 → 自动弹出预览窗并渲染正文，向下滚动可看后续页。</li>
+        <li>确认是想要的 → 点预览窗里「↓ 下载课件」，文件保存到本机。</li>
+        <li>不想要 → 点「✕ 关闭」或按 <code>Esc</code>，Canvas 原生浮层会恢复，原来的下载按钮仍可用。</li>
+        <li>回到文件列表 → 该课件行尾出现 <code>✓ 已预览</code> / <code>↓ 已下载</code> 角标；点工具栏图标可查看和清空记录。</li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <h2>支持的格式</h2>
+    <div class="card" style="padding:8px 12px">
+      <table>
+        <thead><tr><th style="width:26%">格式</th><th style="width:36%">预览方式</th><th>说明</th></tr></thead>
+        <tbody>
+          <tr><td>PDF</td><td>PDF.js 高清逐页渲染</td><td>按屏幕像素密度渲染，首屏优先、滚动懒加载</td></tr>
+          <tr><td>DOCX</td><td>本地转 HTML</td><td>正文可读，样式简化</td></tr>
+          <tr><td>PPTX</td><td>解包提取逐页文字与图片</td><td>够判断内容，版式有损</td></tr>
+          <tr><td>.doc / .ppt / 压缩包等</td><td>不支持内嵌预览</td><td>明确提示并提供下载按钮，不伪造预览</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <h2>隐私与边界</h2>
+    <div class="note">
+      <b>只处理你自己登录后、页面已正常展示的课件</b>，一次只取你点开的那一个文件。不绕过登录墙、不批量抓取、不读取或存储账号 Cookie 与凭据、不把课件内容上传到任何服务器；浏览器存储里只保存「文件名 + ID + 时间」的标记。
+      <ul class="tight">
+        <li>课件的下载与解析全部在本机完成，插件运行时不调用任何大模型或在线 AI 接口。</li>
+        <li>站点（Canvas）改版后若隐藏原生浮层失效，只需在适配层补新的语义选择器，预览触发走 URL 契约，不受浮层 DOM 影响。</li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <h2>常见问题</h2>
+    <div class="card">
+      <ul class="tight" style="margin-top:0">
+        <li><strong>点课件没弹预览窗？</strong> 确认扩展已启用、地址栏是 <code>elearning.fudan.edu.cn/courses/.../files</code>；重载扩展后按 <code>F5</code> 刷新页面。</li>
+        <li><strong>提示「无法获取课件」？</strong> 预览窗内会直接显示诊断信息（状态码、重定向目标），通常是登录态过期或网络受限；关闭本窗仍可用 Canvas 原下载按钮。</li>
+        <li><strong>预览有点慢？</strong> 首次需要下载文件并解析 PDF，属固定开销；后续页是滚动到视口才渲染。</li>
+        <li><strong>卸载重装会丢记录吗？</strong> 标记存在浏览器扩展存储里，移除扩展再加载不会丢；点工具栏弹窗「清空记录」可清除。</li>
+      </ul>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>复旦 elearning 课件预览助手 v1.1.0 · 基于 Manifest V3 · 仅供个人学习使用</div>
+    <div style="margin-top:6px">依赖：PDF.js（Apache-2.0）、mammoth.js（BSD-2-Clause）、JSZip（MIT/GPLv3）</div>
+  </div>
+</footer>
+
+<script>
+  // 从当前 GitHub Pages 域名自动推导源码仓库地址，换任何用户名都无需改代码
+  (function () {
+    var m = location.hostname.match(/^([a-z0-9-]+)\.github\.io$/i);
+    if (m) {
+      var url = 'https://github.com/' + m[1] + '/fudan-elearning-preview';
+      var a = document.getElementById('repoLink');
+      a.href = url;
+      a.textContent = '查看源码';
+    } else {
+      document.getElementById('repoLink').style.display = 'none';
+    }
+  })();
+</script>
+</body>
+</html>

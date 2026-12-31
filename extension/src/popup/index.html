@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; width: 340px; max-height: 460px; display: flex; flex-direction: column;
+      font: 13px/1.5 system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif; color: #1f2937; }
+    header { padding: 14px 16px 10px; border-bottom: 1px solid #e5e7eb; display: flex; align-items: center; gap: 8px; }
+    header h1 { margin: 0; font-size: 15px; flex: 1; }
+    .tag { font-size: 11px; color: #1d4ed8; background: #eff6ff; border: 1px solid #bfdbfe;
+      padding: 2px 7px; border-radius: 10px; }
+    .hint { padding: 10px 16px; color: #6b7280; font-size: 12px; background: #f9fafb; border-bottom: 1px solid #e5e7eb; }
+    #list { overflow: auto; flex: 1; padding: 6px 8px; }
+    .item { padding: 9px 10px; border-radius: 8px; }
+    .item + .item { border-top: 1px solid #f3f4f6; }
+    .name { font-weight: 600; word-break: break-all; }
+    .meta { font-size: 11px; color: #6b7280; margin-top: 3px; display: flex; gap: 8px; }
+    .pill { padding: 1px 6px; border-radius: 8px; background: #eff6ff; color: #1d4ed8; }
+    .pill.dl { background: #ecfdf5; color: #047857; }
+    .empty { text-align: center; color: #9ca3af; padding: 36px 16px; }
+    footer { padding: 10px 16px; border-top: 1px solid #e5e7eb; display: flex; justify-content: flex-end; gap: 8px; }
+    button { font: inherit; cursor: pointer; padding: 6px 12px; border-radius: 6px;
+      border: 1px solid #d1d5db; background: #fff; color: #374151; }
+    button:hover { background: #f3f4f6; }
+  </style>
+</head>
+<body>
+  <header><h1>复旦 elearning 课件预览助手</h1><span class="tag">已看记录</span></header>
+  <div class="hint">打开课件预览浮层即可预览，确认后点「下载课件」。这里只记录标记，不保存课件内容。</div>
+  <div id="list"></div>
+  <footer><button id="clear" type="button">清空记录</button></footer>
+  <script src="popup.js"></script>
+</body>
+</html>
